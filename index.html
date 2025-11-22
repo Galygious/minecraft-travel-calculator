@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft Elytra Travel Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🪂 Minecraft Elytra Travel Calculator</h1>
+            <p class="subtitle">Calculate travel distances, resources, and manage your elytra flights</p>
+        </header>
+
+        <main>
+            <section class="coordinates-section">
+                <h2>Coordinates</h2>
+                <div class="coordinate-inputs">
+                    <div class="coord-group">
+                        <h3>Starting Position</h3>
+                        <div class="input-row">
+                            <label>
+                                X (East/West):
+                                <input type="number" id="startX" placeholder="0" step="any">
+                            </label>
+                            <label>
+                                Z (North/South):
+                                <input type="number" id="startZ" placeholder="0" step="any">
+                            </label>
+                            <label>
+                                Y (Height):
+                                <input type="number" id="startY" placeholder="64" step="any">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="coord-group">
+                        <h3>Ending Position</h3>
+                        <div class="input-row">
+                            <label>
+                                X (East/West):
+                                <input type="number" id="endX" placeholder="0" step="any">
+                            </label>
+                            <label>
+                                Z (North/South):
+                                <input type="number" id="endZ" placeholder="0" step="any">
+                            </label>
+                            <label>
+                                Y (Height):
+                                <input type="number" id="endY" placeholder="64" step="any">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="calculateBtn" class="btn btn-primary">Calculate Travel</button>
+            </section>
+
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <h2>Travel Information</h2>
+                
+                <div class="results-grid">
+                    <div class="result-card">
+                        <h3>Distance</h3>
+                        <p class="result-value" id="totalDistance">-</p>
+                        <p class="result-label">blocks</p>
+                    </div>
+
+                    <div class="result-card">
+                        <h3>Required Height</h3>
+                        <p class="result-value" id="requiredHeight">-</p>
+                        <p class="result-label">blocks</p>
+                    </div>
+
+                    <div class="result-card">
+                        <h3>Flight Time</h3>
+                        <p class="result-value" id="flightTime">-</p>
+                        <p class="result-label">minutes</p>
+                    </div>
+
+                    <div class="result-card">
+                        <h3>Elytra Durability</h3>
+                        <div class="durability-info">
+                            <div>
+                                <span class="durability-label">Unbreaking III:</span>
+                                <span class="durability-value" id="durabilityUnbreaking">-</span>
+                            </div>
+                            <div>
+                                <span class="durability-label">Regular:</span>
+                                <span class="durability-value" id="durabilityRegular">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="result-card">
+                        <h3>Elytras Needed</h3>
+                        <div class="durability-info">
+                            <div>
+                                <span class="durability-label">Unbreaking III:</span>
+                                <span class="durability-value" id="elytrasUnbreaking">-</span>
+                            </div>
+                            <div>
+                                <span class="durability-label">Regular:</span>
+                                <span class="durability-value" id="elytrasRegular">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="result-card">
+                        <h3>Rockets Needed</h3>
+                        <p class="result-value" id="rocketsNeeded">-</p>
+                        <p class="result-label">small rockets (duration 1)</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="timer-section" id="timerSection" style="display: none;">
+                <h2>Flight Timer</h2>
+                
+                <div class="timer-controls">
+                    <div class="timer-display">
+                        <div class="timer-time" id="timerDisplay">00:00</div>
+                        <div class="timer-status" id="timerStatus">Ready</div>
+                    </div>
+
+                    <div class="timer-buttons">
+                        <button id="startTimerBtn" class="btn btn-success">Start Flight</button>
+                        <button id="swapElytraBtn" class="btn btn-warning">Swap Elytra</button>
+                        <button id="resetTimerBtn" class="btn btn-secondary">Reset</button>
+                    </div>
+
+                    <div class="elytra-selector">
+                        <label>
+                            <input type="radio" name="elytraType" value="unbreaking" checked>
+                            Unbreaking III
+                        </label>
+                        <label>
+                            <input type="radio" name="elytraType" value="regular">
+                            Regular
+                        </label>
+                    </div>
+
+                    <div class="timer-info">
+                        <p>Current Elytra Durability: <span id="currentDurability">100%</span></p>
+                        <p>Elytras Used: <span id="elytrasUsed">0</span></p>
+                        <p>Next Swap Alert: <span id="nextSwapAlert">-</span></p>
+                    </div>
+                </div>
+
+                <div class="alerts-container" id="alertsContainer"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
